@@ -1,0 +1,523 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>北海岸闖關｜素材收集</title>
+<style>
+/* VOICE 輕鬆、鼓勵的戶外課；IDEA 一本會動的旅行護照；PICTURE 各站插畫場景；COLOUR 港灣藍＋浮標橘；TYPE 系統中文黑體；LAYOUT 單欄手機 */
+:root{color-scheme:light;--ink:#10283A;--muted:#4E6270;--teal:#17697A;--red:#C23E18;--purple:#6B4FA0;--ground:#EEF2F1}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--ground);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"PingFang TC","Noto Sans TC","Microsoft JhengHei",sans-serif;-webkit-text-size-adjust:100%;overflow-x:clip}
+button,input,select{font:inherit}
+.wrap{max-width:520px;margin:0 auto;padding-bottom:40px}
+.hero{position:relative;height:240px;overflow:hidden}
+.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.panel{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(16,40,58,.92);color:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
+.row{display:flex;align-items:center;gap:10px}
+.grow{flex:1}
+.small{font-size:12px;color:#B9CBD3}
+.title{font-size:24px;font-weight:900;line-height:1.2}
+.bar{height:6px;border-radius:3px;background:rgba(255,255,255,.18);overflow:hidden}
+.bar>div{height:100%;background:#E8774F;transition:width .3s}
+.pills{display:flex;gap:6px;flex-wrap:wrap}
+.pill{min-height:34px;padding:0 11px;border-radius:17px;border:1px solid rgba(255,255,255,.4);background:transparent;color:#fff;font-size:12px;font-weight:700;cursor:pointer}
+.pill.on{background:#fff;color:var(--ink);border-color:#fff}
+.sec{padding:12px 14px 0;display:flex;flex-direction:column;gap:12px}
+.card{background:#fff;border-radius:16px;padding:14px;display:flex;flex-direction:column;gap:10px}
+.h2{font-size:15px;font-weight:900}
+.muted{font-size:12px;color:var(--muted);line-height:1.55}
+.btn{min-height:44px;border-radius:12px;border:none;padding:0 14px;font-weight:700;font-size:14px;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;color:var(--ink)}
+.btn:focus-visible,.pill:focus-visible{outline:3px solid #E8B53A;outline-offset:2px}
+.btn.pri{background:var(--red);color:#fff}.btn.teal{background:var(--teal);color:#fff}.btn.pur{background:var(--purple);color:#fff}
+.btn.ghost{background:#fff;border:1px solid #C9D6DA}
+.btn.sm{min-height:36px;font-size:12px;padding:0 10px;border-radius:10px}
+.item{display:flex;gap:10px;align-items:flex-start;background:#F6F9F9;border-radius:12px;padding:10px}
+.item.done{background:#EEF6F7}
+.box{width:28px;height:28px;border-radius:8px;border:2px solid #9FB7BD;background:#fff;flex-shrink:0;display:flex;align-items:center;justify-content:center;color:#fff}
+.item.done .box{background:var(--teal);border-color:var(--teal)}
+.it-title{font-size:14px;font-weight:700}
+.hint{font-size:12px;font-weight:400;color:var(--purple)}
+.ex{font-size:12px;line-height:1.55;color:var(--muted);white-space:pre-line}
+.ex b{color:var(--teal)}
+.meta{font-size:11px;color:var(--teal);line-height:1.5;word-break:break-all}
+.chip{display:inline-block;font-size:11px;font-weight:700;padding:2px 7px;border-radius:7px;margin-top:3px}
+.chip.ok{background:#DCEEF1;color:#17697A}.chip.wait{background:#FFF4DC;color:#7A5C0C}.chip.bad{background:#FBE3DA;color:#A8340F}
+.actions{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.thumb{width:64px;height:64px;border-radius:9px;object-fit:cover;background:#DCE8E9;flex-shrink:0}
+.dot{width:10px;height:10px;border-radius:50%;background:#9FB7BD;flex-shrink:0}
+.dot.ok{background:var(--teal);box-shadow:0 0 0 4px rgba(23,105,122,.18)}.dot.bad{background:var(--red)}
+label{font-size:12px;color:var(--muted);display:flex;flex-direction:column;gap:4px}
+input[type=text]{min-height:44px;border-radius:10px;border:1px solid #C9D6DA;padding:0 12px;font-size:16px;color:var(--ink);background:#fff;width:100%}
+.grid2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.notice{background:#FFF4DC;border-radius:12px;padding:10px 12px;font-size:13px;line-height:1.6}
+.folder{background:#DCEEF1;border-radius:12px;padding:10px 12px;font-size:12px;line-height:1.6}
+.rec{display:flex;flex-direction:column;gap:8px;background:#FBE3DA;border-radius:12px;padding:12px;width:100%}
+.timer{font-size:28px;font-weight:900}
+.overlay{position:fixed;inset:0;background:rgba(16,40,58,.78);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.overlay.show{display:flex}
+.cele{width:100%;max-width:340px;background:#fff;border-radius:24px;padding:22px 20px;display:flex;flex-direction:column;align-items:center;gap:10px;text-align:center;animation:pop .35s ease-out}
+.cele h3{margin:0;font-size:22px;line-height:1.4}
+@keyframes pop{0%{transform:scale(.6);opacity:0}100%{transform:scale(1);opacity:1}}
+@keyframes hop{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
+.mascot{animation:hop 1.1s ease-in-out infinite}
+.toast{position:fixed;left:50%;bottom:20px;transform:translateX(-50%);background:var(--ink);color:#fff;padding:10px 16px;border-radius:12px;font-size:13px;z-index:80;display:none;max-width:90%}
+.hidden{display:none!important}
+.gift{background:var(--ink);color:#fff;border-radius:16px;padding:14px;display:flex;gap:12px;align-items:center}
+/* intro video */
+.intro{position:fixed;inset:0;background:#0B1E2C;z-index:70;display:none;flex-direction:column;color:#fff}
+.intro.show{display:flex}
+.segs{display:flex;gap:4px;padding:12px 12px 0}
+.seg{flex:1;height:4px;border-radius:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.seg>i{display:block;height:100%;width:0;background:#fff}
+.stage{position:relative;flex:1;overflow:hidden;margin:10px 12px 0;display:flex;flex-direction:column;justify-content:center;gap:14px}
+.pic{position:relative;width:100%;aspect-ratio:390/240;border-radius:18px;overflow:hidden;background:#10283A;flex-shrink:0}
+.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.stage.kb .pic>svg{animation:kb 6.5s ease-out forwards}
+@keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.1)}}
+.cap{background:#16384D;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;animation:pop .4s ease-out}
+.cap .k{font-size:12px;color:#9FD1C2;font-weight:700}
+.cap .t{font-size:22px;font-weight:900;line-height:1.3}
+.cap .d{font-size:14px;line-height:1.65;color:#DCE8E9;white-space:pre-line}
+.tapL,.tapR{position:absolute;top:0;bottom:0;width:40%;background:transparent;border:none;cursor:pointer}
+.tapL{left:0}.tapR{right:0}
+.ctrl{display:flex;gap:8px;padding:12px;align-items:center}
+.ctrl .btn{background:rgba(255,255,255,.12);color:#fff}
+.ctrl .btn.pri{background:var(--red)}
+/* finale */
+.finale{position:fixed;inset:0;z-index:75;display:none;background:#0F3B4A;overflow:hidden;color:#fff}
+.finale.show{display:block}
+.finale canvas{position:absolute;inset:0;width:100%;height:100%}
+.balloon{position:absolute;bottom:-160px;animation:rise linear infinite}
+@keyframes rise{0%{transform:translateY(0) rotate(-4deg)}50%{transform:translateY(-60vh) rotate(4deg)}100%{transform:translateY(-130vh) rotate(-4deg)}}
+.fcard{position:relative;max-width:360px;margin:12vh auto 0;background:#fff;color:var(--ink);border-radius:26px;padding:24px 20px;display:flex;flex-direction:column;gap:10px;align-items:center;text-align:center;animation:pop .5s ease-out;box-shadow:0 20px 60px rgba(0,0,0,.35)}
+.fcard .big{font-size:34px;font-weight:900;line-height:1.15;color:var(--red)}
+.stamp{border:3px solid var(--red);color:var(--red);border-radius:12px;padding:6px 14px;font-weight:900;transform:rotate(-6deg);font-size:15px}
+@media (prefers-reduced-motion:reduce){.balloon,.mascot,.stage.kb .pic>svg{animation:none}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="hero" id="hero"></div>
+
+  <div class="sec">
+    <div class="card" id="setup">
+      <div class="h2">先填你的單位和名字（檔名會用到）</div>
+      <div class="grid2">
+        <label>單位<input type="text" id="unit" list="unitList" placeholder="例：大同社大"></label>
+        <label>姓名<input type="text" id="name" placeholder="例：王小明"></label>
+      </div>
+      <datalist id="unitList"><option value="大同社大"></option><option value="松山社大"></option><option value="社群朋友"></option></datalist>
+      <button class="btn teal" id="saveName" type="button">儲存</button>
+    </div>
+    <div class="card hidden" id="who">
+      <div class="row"><div class="grow"><div class="muted">闖關者</div><div class="h2" id="whoText"></div></div>
+        <button class="btn ghost sm" id="editWho" type="button">修改</button>
+        <button class="btn ghost sm" id="openIntro" type="button">看操作說明</button></div>
+    </div>
+
+    <div class="card">
+      <div class="row">
+        <div class="dot" id="gpsDot"></div>
+        <div class="grow">
+          <div style="font-size:14px;font-weight:700" id="gpsText">尚未定位</div>
+          <div class="muted" id="gpsSub">按「定位」讓手機找出你在哪一站。</div>
+        </div>
+        <button class="btn teal sm" id="locate" type="button">定位</button>
+      </div>
+      <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="autoSwitch" checked> 定位到站點範圍內時自動切換</label>
+      <div class="muted">不在現場或抓不到定位時，直接點上面的站名切換就可以。</div>
+    </div>
+
+    <div class="notice hidden" id="optNote">淡水是<b>自由加分站</b>：活動在這裡結束，不列入領獎條件。想留下來的同學可以繼續記錄。</div>
+    <div id="tasks" class="sec" style="padding:0"></div>
+    <div class="folder" id="folderNote"></div>
+
+    <div class="card">
+      <div class="h2">把檔案存到自己的手機</div>
+      <div class="muted">每個檔案旁都有「存到手機」。也可以一次存下整站：會產生一個 ZIP，解開就是「12月6日北海岸資料」資料夾（依站點、照片／影片／心得分好），方便之後剪輯。</div>
+      <div class="grid2">
+        <button class="btn ghost" id="expStation" type="button">本站全部存到手機</button>
+        <button class="btn pri" id="expAll" type="button">四站全部存成 ZIP</button>
+      </div>
+      <div class="muted" id="storeNote"></div>
+    </div>
+
+    <div class="card hidden" id="cloudCard">
+      <div class="h2">上傳到老師的雲端資料夾</div>
+      <div class="muted" id="cloudText"></div>
+      <label style="flex-direction:row;align-items:center;gap:8px"><input type="checkbox" id="autoUp"> 拍完自動上傳（用行動網路會花流量）</label>
+      <button class="btn teal" id="upAll" type="button">上傳所有還沒上傳的檔案</button>
+    </div>
+
+    <div class="gift" id="gift">
+      <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="#F2B8A2" stroke-width="2" aria-hidden="true"><rect x="3" y="9" width="18" height="12" rx="2"/><path d="M3 13h18M12 9v12M12 9c-2-4-6-4-6-1s6 1 6 1zM12 9c2-4 6-4 6-1s-6 1-6 1z"/></svg>
+      <div class="grow">
+        <div style="font-size:14px;font-weight:900" id="giftTitle">四站全部打勾 → 淡水領蛋黃喜餅</div>
+        <div class="small" id="giftSub"></div>
+      </div>
+      <button class="btn pri sm hidden" id="showFinale" type="button">完成頁</button>
+    </div>
+
+    <button class="btn ghost" id="reset" type="button" style="color:#A8340F">清除這支手機上的所有資料</button>
+  </div>
+</div>
+
+<input type="file" id="fileIn" class="hidden">
+
+<!-- 操作說明影片 -->
+<div class="intro" id="intro" role="dialog" aria-modal="true" aria-label="操作說明影片">
+  <div class="segs" id="segs"></div>
+  <div class="stage" id="stage"></div>
+  <div class="ctrl">
+    <button class="btn sm" id="vPrev" type="button" aria-label="上一段">上一段</button>
+    <button class="btn sm" id="vPlay" type="button">暫停</button>
+    <button class="btn sm" id="vVoice" type="button">旁白：關</button>
+    <div class="grow"></div>
+    <button class="btn sm pri" id="vSkip" type="button">開始闖關</button>
+  </div>
+</div>
+
+<!-- 每站完成 -->
+<div class="overlay" id="overlay" role="dialog" aria-modal="true" aria-labelledby="celeTitle">
+  <div class="cele">
+    <div id="mascotA"></div>
+    <div style="font-size:13px;font-weight:700;color:#17697A">目標達成！</div>
+    <h3 id="celeTitle"></h3>
+    <div class="muted" id="celeSub"></div>
+    <button class="btn pri" id="celeGo" type="button" style="width:100%"></button>
+    <button class="btn ghost" id="celeClose" type="button" style="width:100%;border:none">先留在這一站</button>
+  </div>
+</div>
+
+<!-- 全部完成 -->
+<div class="finale" id="finale" role="dialog" aria-modal="true" aria-labelledby="finTitle">
+  <canvas id="confetti" aria-hidden="true"></canvas>
+  <div id="balloons" aria-hidden="true"></div>
+  <div class="fcard">
+    <div id="mascotB"></div>
+    <div class="stamp">四站全部完成</div>
+    <div class="big" id="finTitle">恭喜完成！</div>
+    <div style="font-size:18px;font-weight:900" id="finWho"></div>
+    <div class="muted" id="finStat"></div>
+    <div class="notice" style="width:100%">到淡水把這個畫面給老師看，就可以領取<b>蛋黃喜餅</b>。</div>
+    <div class="grid2" style="width:100%">
+      <button class="btn teal" id="finSound" type="button">再放一次音效</button>
+      <button class="btn ghost" id="finClose" type="button">回到闖關</button>
+    </div>
+  </div>
+</div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+{
+// ============ 老師設定 ============
+// 把 Google Apps Script 部署後的「網頁應用程式網址」貼在下面引號中間。留空 = 不上傳雲端。
+const UPLOAD_URL = '';
+// =================================
+
+const ORDER=['ng','kl','yl','js','ts'], REQUIRED=['ng','kl','yl','js'];
+const VHINT='（建議拍攝約 15～30 秒，能幫助剪輯）';
+const D={
+ ng:{no:1,name:'南港集合站',short:'南港',time:'08:30',folder:'01_南港集合站',lat:25.0520,lng:121.6070,r:1.5,
+  p:[['台鐵大廳集合照','在南港車站台鐵大廳集合後，全隊一起入鏡。'],['上遊覽車集合照','上車前在遊覽車旁拍一張全隊合照。']],
+  v:[['出發影片','全隊對鏡頭喊：「北海岸，我們出發了！」']],talk:null},
+ kl:{no:2,name:'基隆',short:'基隆',time:'09:30–11:30',folder:'02_基隆',lat:25.1310,lng:121.7420,r:5,
+  p:[['港口地標全景','正濱漁港彩色屋＋水面倒影，或基隆塔上的港口全景。'],['一個有故事的地方','和平島、中正公園主普壇的介紹看板與景物。'],['美食特寫','仁愛市場或廟口的一道小吃，碗跟招牌一起入鏡。'],['全隊在地標前合照','彩色屋前、港邊或基隆塔下。'],['自選：港口細節','漁船、繩索、浮球、魚市招牌都可以。']],
+  v:[['港口環景','站在港邊慢慢由左往右轉，讓畫面穩定不晃。'],['說一個基隆故事','例：「400 年前西班牙人在和平島蓋了一座城⋯」'],['美食開箱第一口','先拍食物，再拍咬下去的表情，說一句味道。'],['隊友小訪問','問一位隊友：「基隆你最喜歡哪裡？為什麼？」'],['自選：基隆的聲音','市場叫賣、海浪、船笛，閉上眼睛聽一聽。']],
+  talk:['基隆心得（3 分鐘）','1 分鐘：基隆給我的第一印象是…\n1 分鐘：我覺得最有感的一個故事或畫面…\n1 分鐘：如果帶家人來，我會帶他們去…']},
+ yl:{no:3,name:'野柳',short:'野柳',time:'12:00–13:30',folder:'03_野柳',lat:25.2063,lng:121.6905,r:2.5,
+  p:[['女王頭','側面拍出女王的「側臉」線條。'],['俏皮公主','和女王頭各拍一張，做成「雙后」對照。'],['仙女鞋或燭台石','找到像高跟鞋或燭台的岩石當證據。'],['全隊在奇岩前合照','選一個造型最特別的岩石。'],['自選：岩石紋路特寫','蜂窩岩、海蝕紋、豆腐岩的細節。']],
+  v:[['奇岩環景','站在步道上慢慢轉，拍下整片奇岩。'],['說明女王頭為什麼會變細','例：「上面硬、下面軟，被海浪和風慢慢磨細⋯」'],['林添禎的故事','在銅像前說出他捨身救人的故事。'],['找到仙女鞋的過程','從尋找到發現的那一刻。'],['自選：海浪拍岩','拍下浪打在岩石上的畫面與聲音。']],
+  talk:['野柳心得（3 分鐘）','1 分鐘：第一眼看到女王頭的感覺…\n1 分鐘：大自然花了多久才雕出這些岩石…\n1 分鐘：林添禎的故事讓我想到…']},
+ js:{no:4,name:'金山',short:'金山',time:'14:00–15:30',folder:'04_金山',lat:25.2222,lng:121.6375,r:3,
+  p:[['燭台雙嶼','從獅頭山觀景台拍海中兩根燭台般的海蝕柱。'],['金包里老街・慈護宮','從老街入口往廟的方向拍出街道透視。'],['老街美食特寫','鴨肉、芋圓或地瓜冰，連同招牌一起拍。'],['全隊在老街合照','找一個有「金包里」字樣的招牌當背景。'],['自選：金山的細節','老屋窗花、廟宇彩繪、漁港漁船。']],
+  v:[['老街漫步','邊走邊拍，記錄老街的熱鬧。'],['說一個金山故事','例：「金山漁民用硫磺點火捕魚，叫做蹦火仔⋯」'],['金山鴨肉自助端菜','記錄自己取菜、端菜、找座位的過程。'],['從點餐到上桌','拍下點餐、等待、上桌的那一刻。'],['自選：海浪或風聲','在海邊拍下浪聲與風聲。']],
+  talk:['金山心得（3 分鐘）','1 分鐘：金山跟基隆、野柳有什麼不一樣…\n1 分鐘：我最喜歡的一道食物和原因…\n1 分鐘：我學到的一件在地文化（蹦火仔、金包里）…']},
+ ts:{no:5,name:'淡水',short:'淡水',time:'16:30 起 · 自由參加',folder:'05_淡水（自由）',lat:25.1690,lng:121.4410,r:3,optional:true,
+  p:[['紅毛城','主堡前斜角拍，紅牆與綠地都入鏡。'],['真理大學牛津學堂','草坪中央正面對稱構圖。'],['淡水小吃特寫','阿給的剖面，看看裡面包了什麼。'],['夕陽全隊剪影','日落前 15 分鐘在河岸拍最後一張大合照。'],['自選：淡水河景','觀音山、渡船、河岸步道。']],
+  v:[['河岸環景','從觀音山轉到老街，拍下河口。'],['說一個淡水故事','例：「1872 年馬偕博士從這裡上岸⋯」'],['阿給開箱','剖開阿給，說出裡面有什麼。'],['全隊對今天說一句話','每人一句：「今天最難忘的是＿＿」。'],['自選：夕陽','手機架穩，拍下夕陽慢慢落下。']],
+  talk:['旅程總心得（3 分鐘）','1 分鐘：今天四站中我最喜歡哪一站…\n1 分鐘：我學到最多的一件事…\n1 分鐘：想對同學或老師說的話…']}
+};
+const SCENES={
+ ng:'<rect width="390" height="240" fill="#CFE3EA"/><circle cx="320" cy="50" r="24" fill="#F6E7B8"/><rect y="160" width="390" height="80" fill="#9FB7BD"/><rect x="34" y="66" width="322" height="94" fill="#F6F1E6"/><path d="M24 70 L195 30 L366 70 Z" fill="#17697A"/><rect x="60" y="88" width="54" height="50" fill="#A9D3E0"/><rect x="132" y="88" width="54" height="50" fill="#A9D3E0"/><rect x="204" y="88" width="54" height="50" fill="#A9D3E0"/><rect x="276" y="88" width="54" height="50" fill="#A9D3E0"/><rect x="40" y="170" width="190" height="48" rx="12" fill="#F6D58E"/><rect x="54" y="178" width="30" height="18" rx="4" fill="#fff"/><rect x="92" y="178" width="30" height="18" rx="4" fill="#fff"/><rect x="130" y="178" width="30" height="18" rx="4" fill="#fff"/><circle cx="76" cy="220" r="10" fill="#10283A"/><circle cx="194" cy="220" r="10" fill="#10283A"/>',
+ kl:'<rect width="390" height="240" fill="#BFD6DA"/><path d="M0 100 C60 60 120 76 170 50 S280 40 390 76 L390 130 L0 130 Z" fill="#8FB0A0"/><rect x="0" y="104" width="34" height="30" fill="#F2B8A2"/><rect x="34" y="98" width="30" height="36" fill="#A9D3E0"/><rect x="64" y="106" width="28" height="28" fill="#F6D58E"/><rect x="92" y="100" width="32" height="34" fill="#C7B6E2"/><rect x="124" y="104" width="30" height="30" fill="#9FD1C2"/><path d="M250 50 L250 134 M300 50 L300 134 M250 60 L300 96" stroke="#C23E18" stroke-width="6"/><rect x="236" y="52" width="104" height="10" fill="#C23E18"/><rect y="134" width="390" height="106" fill="#4F8798"/><path d="M150 150 L330 150 L312 172 L168 172 Z" fill="#fff"/><rect x="196" y="134" width="90" height="16" fill="#F6F1E6"/>',
+ yl:'<rect width="390" height="240" fill="#F3E4CF"/><rect y="110" width="390" height="130" fill="#5E9AA8"/><path d="M0 160 C80 142 150 148 230 134 S340 126 390 140 L390 240 L0 240 Z" fill="#C9A77C"/><rect x="196" y="80" width="16" height="60" rx="6" fill="#B38B5E"/><path d="M176 88 C170 56 196 34 222 42 C246 50 252 72 236 86 C226 96 196 98 176 88 Z" fill="#B38B5E"/><rect x="88" y="126" width="10" height="30" rx="4" fill="#B38B5E"/><ellipse cx="93" cy="122" rx="22" ry="12" fill="#B38B5E"/><circle cx="330" cy="56" r="20" fill="#fff" opacity=".8"/>',
+ js:'<rect width="390" height="240" fill="#D8E8EF"/><path d="M0 120 C70 94 130 102 190 86 S300 94 390 82 L390 126 L0 126 Z" fill="#9FB7BD"/><rect y="122" width="390" height="118" fill="#4F8798"/><rect x="232" y="66" width="34" height="90" rx="14" fill="#6E6A5E"/><rect x="282" y="86" width="28" height="70" rx="12" fill="#6E6A5E"/><ellipse cx="249" cy="68" rx="18" ry="6" fill="#7FAF7A"/><ellipse cx="296" cy="88" rx="15" ry="5" fill="#7FAF7A"/><path d="M40 176 L150 176 L138 194 L52 194 Z" fill="#F6F1E6"/><rect x="84" y="154" width="10" height="22" fill="#C23E18"/><circle cx="70" cy="46" r="18" fill="#F6E7B8"/>',
+ ts:'<rect width="390" height="240" fill="#F2B8A2"/><circle cx="270" cy="96" r="30" fill="#F6D58E"/><path d="M0 124 C60 98 110 56 170 64 C220 72 250 106 300 104 C340 102 370 114 390 124 L390 140 L0 140 Z" fill="#6B4F6E"/><rect y="136" width="390" height="104" fill="#C98A7A"/><path d="M60 170 L150 170 L140 184 L70 184 Z" fill="#10283A"/>',
+ map:'<rect width="390" height="240" fill="#BFD6DA"/><path d="M0 0 L390 0 L390 70 C330 60 300 90 250 84 C200 78 170 50 120 60 C80 68 40 50 0 56 Z" fill="#4F8798"/><path d="M0 56 C40 50 80 68 120 60 C170 50 200 78 250 84 C300 90 330 60 390 70 L390 240 L0 240 Z" fill="#CFE0C8"/><path d="M300 200 C290 150 300 120 270 96 C240 76 200 80 160 74 C120 68 80 80 60 90" stroke="#C23E18" stroke-width="4" stroke-dasharray="8 7" fill="none"/><circle cx="300" cy="200" r="9" fill="#10283A"/><circle cx="270" cy="96" r="9" fill="#C23E18"/><circle cx="190" cy="76" r="9" fill="#C23E18"/><circle cx="130" cy="68" r="9" fill="#C23E18"/><circle cx="60" cy="90" r="9" fill="#fff" stroke="#10283A" stroke-width="3"/><g font-size="13" font-weight="700" fill="#10283A"><text x="248" y="216">1 南港</text><text x="294" y="122">2 基隆</text><text x="176" y="104">3 野柳</text><text x="106" y="96">4 金山</text><text x="34" y="118">5 淡水</text></g>',
+ how:'<rect width="390" height="240" fill="#10283A"/><g transform="translate(40 50)"><rect width="90" height="120" rx="16" fill="#17697A"/><path d="M22 52h12l6-9h20l6 9h12v40H22z" fill="none" stroke="#fff" stroke-width="5"/><circle cx="45" cy="70" r="10" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(150 50)"><rect width="90" height="120" rx="16" fill="#6B4FA0"/><rect x="18" y="46" width="38" height="34" rx="5" fill="none" stroke="#fff" stroke-width="5"/><path d="M56 56l16-9v32l-16-9" fill="none" stroke="#fff" stroke-width="5"/></g><g transform="translate(260 50)"><rect width="90" height="120" rx="16" fill="#C23E18"/><rect x="36" y="30" width="18" height="36" rx="9" fill="none" stroke="#fff" stroke-width="5"/><path d="M26 58a19 19 0 0038 0M45 78v12" fill="none" stroke="#fff" stroke-width="5"/></g>',
+ fold:'<rect width="390" height="240" fill="#DCEEF1"/><g fill="#17697A"><path d="M40 40h90l14 16h206v150H40z" opacity=".25"/></g><g font-size="14" font-weight="700" fill="#10283A"><text x="60" y="80">12月6日北海岸資料</text></g><g fill="#fff" stroke="#17697A" stroke-width="2"><rect x="70" y="96" width="250" height="24" rx="6"/><rect x="70" y="126" width="250" height="24" rx="6"/><rect x="70" y="156" width="250" height="24" rx="6"/></g><g font-size="12" fill="#10283A"><text x="82" y="113">02_基隆 / 照片 / 大同社大_王小明_基隆_照片01.jpg</text><text x="82" y="143">02_基隆 / 影片 / …_影片01.mp4</text><text x="82" y="173">02_基隆 / 心得 / …_心得.m4a</text></g>'
+};
+const SLIDES=[
+ {sc:'map',k:'12/6（六）北海岸闖關',t:'今天是「素材收集日」',d:'從南港出發，一路到基隆、野柳、金山。\n用手機拍下你想拍的照片和影片，剪輯留到室內課再教。'},
+ {sc:'ng',k:'第 1 站',t:'南港集合站',d:'拍 2 張照片：台鐵大廳集合照、上遊覽車集合照。\n再錄 1 段出發影片。'},
+ {sc:'kl',k:'第 2 站',t:'基隆',d:'港口、彩色屋、和平島、廟口小吃⋯\n照著題目找畫面，也可以拍自己喜歡的。'},
+ {sc:'yl',k:'第 3 站',t:'野柳',d:'女王頭、俏皮公主、仙女鞋，\n還有林添禎捨身救人的故事。'},
+ {sc:'js',k:'第 4 站',t:'金山',d:'燭台雙嶼、金包里老街、金山鴨肉，\n記錄老街的熱鬧與在地故事。'},
+ {sc:'how',k:'每一站要做的事',t:'5 張照片・5 段影片・1 段心得',d:'影片建議 15～30 秒，方便之後剪輯。\n心得照三個問題說 3 分鐘。\n按按鈕就會打開手機相機或錄音。'},
+ {sc:'fold',k:'自動幫你整理',t:'檔案會照站點分好',d:'每拍一個，就自動放進對的站點和資料夾。\n記得按「存到手機」，留一份在自己手機裡。'},
+ {sc:'ts',k:'終點',t:'四站全部打勾',d:'就會出現「恭喜完成」的畫面。\n到淡水給老師看，領取蛋黃喜餅！'}
+];
+const MASCOT='<svg class="mascot" width="140" height="130" viewBox="0 0 160 150" role="img" aria-label="開心的海鷗小天使"><path d="M18 30 l4 8 8 4 -8 4 -4 8 -4 -8 -8 -4 8 -4z" fill="#F6D58E"/><path d="M140 52 l3 6 6 3 -6 3 -3 6 -3 -6 -6 -3 6 -3z" fill="#9FD1C2"/><ellipse cx="80" cy="20" rx="24" ry="7" fill="none" stroke="#E8B53A" stroke-width="5"/><path d="M42 78 C20 64 14 46 22 40 C34 50 44 60 52 70 Z" fill="#fff" stroke="#10283A" stroke-width="3"/><path d="M118 78 C140 64 146 46 138 40 C126 50 116 60 108 70 Z" fill="#fff" stroke="#10283A" stroke-width="3"/><ellipse cx="80" cy="84" rx="42" ry="44" fill="#fff" stroke="#10283A" stroke-width="3"/><path d="M60 78 q6 -8 12 0" stroke="#10283A" stroke-width="3.5" fill="none" stroke-linecap="round"/><path d="M88 78 q6 -8 12 0" stroke="#10283A" stroke-width="3.5" fill="none" stroke-linecap="round"/><ellipse cx="58" cy="92" rx="7" ry="4.5" fill="#F2B8A2"/><ellipse cx="102" cy="92" rx="7" ry="4.5" fill="#F2B8A2"/><path d="M72 88 L88 88 L80 99 Z" fill="#E8774F" stroke="#10283A" stroke-width="2.5"/><path d="M66 126 l-6 10 M66 126 l0 11 M94 126 l6 10 M94 126 l0 11" stroke="#E8774F" stroke-width="4" stroke-linecap="round"/></svg>';
+const CHECK='<svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M5 12l5 5 9-10"/></svg>';
+
+const $=id=>document.getElementById(id);
+const state={s:'ng',items:{},urls:{},pos:null,editWho:false};
+let idb=null,memOnly=false,downloads=null,rec=null,pending=null;
+const toast=t=>{const e=$('toast');e.textContent=t;e.style.display='block';clearTimeout(toast.h);toast.h=setTimeout(()=>{e.style.display='none'},2800)};
+const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);localStorage.setItem(k,v)}catch(e){return null}};
+const pad=n=>(n<10?'0':'')+n;
+$('mascotA').innerHTML=MASCOT;$('mascotB').innerHTML=MASCOT;
+
+// ---------- 儲存（手機瀏覽器內） ----------
+const openDB=()=>new Promise(res=>{try{const rq=indexedDB.open('nc-quest-1206',1);rq.onupgradeneeded=()=>rq.result.createObjectStore('items',{keyPath:'id'});rq.onsuccess=()=>res(rq.result);rq.onerror=()=>res(null)}catch(e){res(null)}});
+const dbAll=()=>new Promise(res=>{if(!idb)return res([]);try{const r=idb.transaction('items').objectStore('items').getAll();r.onsuccess=()=>res(r.result||[]);r.onerror=()=>res([])}catch(e){res([])}});
+const dbPut=o=>new Promise(res=>{if(!idb)return res(false);try{const tx=idb.transaction('items','readwrite');tx.objectStore('items').put(o);tx.oncomplete=()=>res(true);tx.onerror=()=>res(false)}catch(e){res(false)}});
+const dbDel=id=>new Promise(res=>{if(!idb)return res();try{const tx=idb.transaction('items','readwrite');tx.objectStore('items').delete(id);tx.oncomplete=()=>res();tx.onerror=()=>res()}catch(e){res()}});
+const dbClear=()=>new Promise(res=>{if(!idb)return res();try{const tx=idb.transaction('items','readwrite');tx.objectStore('items').clear();tx.oncomplete=()=>res()}catch(e){res()}});
+
+// ---------- 定位 ----------
+function dist(a,b,c,d){const R=6371,r=Math.PI/180,x=Math.sin((c-a)*r/2)**2+Math.cos(a*r)*Math.cos(c*r)*Math.sin((d-b)*r/2)**2;return 2*R*Math.asin(Math.sqrt(x))}
+function getPos(fresh){return new Promise(res=>{
+ if(!navigator.geolocation)return res({err:'這個瀏覽器沒有定位功能'});
+ if(!fresh&&state.pos&&Date.now()-state.pos.t<120000)return res(state.pos);
+ try{navigator.geolocation.getCurrentPosition(p=>{state.pos={lat:p.coords.latitude,lng:p.coords.longitude,acc:Math.round(p.coords.accuracy),t:Date.now()};res(state.pos)},
+  e=>res({err:e.code===1?'沒有定位權限（請在手機設定允許，或在 Claude 裡預覽時無法定位）':'暫時抓不到定位'}),{enableHighAccuracy:true,timeout:10000,maximumAge:60000})}catch(e){res({err:'此頁面不允許定位'})}})}
+function nearest(p){let b=null;ORDER.forEach(k=>{const d=dist(p.lat,p.lng,D[k].lat,D[k].lng);if(!b||d<b.d)b={k,d}});return b}
+function locate(){$('gpsText').textContent='定位中…';$('gpsDot').className='dot';
+ getPos(true).then(p=>{
+  if(p.err){$('gpsDot').className='dot bad';$('gpsText').textContent='無法定位';$('gpsSub').textContent=p.err+'。可以手動點站名切換。';return}
+  const n=nearest(p),st=D[n.k],inside=n.d<=st.r;$('gpsDot').className='dot ok';
+  $('gpsText').textContent=inside?'你在「'+st.name+'」範圍內':'最近的站是「'+st.name+'」';
+  $('gpsSub').textContent='距離約 '+(n.d<1?Math.round(n.d*1000)+' m':n.d.toFixed(1)+' km')+'・精準度 ±'+p.acc+' m';
+  if(inside&&$('autoSwitch').checked&&state.s!==n.k){state.s=n.k;render();toast('已自動切換到「'+st.name+'」')}})}
+function exifGPS(blob){return new Promise(res=>{
+ if(!blob||!/jpe?g/i.test(blob.type||''))return res(null);
+ blob.slice(0,262144).arrayBuffer().then(buf=>{try{
+  const v=new DataView(buf);if(v.getUint16(0)!==0xFFD8)return res(null);let o=2;
+  while(o<v.byteLength-4){const m=v.getUint16(o);
+   if(m===0xFFE1&&v.getUint32(o+4)===0x45786966){const t=o+10,le=v.getUint16(t)===0x4949,g16=x=>v.getUint16(x,le),g32=x=>v.getUint32(x,le);
+    const ifd=t+g32(t+4),n=g16(ifd);let gp=0;for(let i=0;i<n;i++){const e=ifd+2+i*12;if(g16(e)===0x8825)gp=t+g32(e+8)}
+    if(!gp)return res(null);const gn=g16(gp),r={};
+    for(let j=0;j<gn;j++){const e2=gp+2+j*12,tag=g16(e2);
+     if(tag===1||tag===3)r[tag]=String.fromCharCode(v.getUint8(e2+8));
+     if(tag===2||tag===4){const off=t+g32(e2+8);let val=0;for(let k=0;k<3;k++){const den=g32(off+k*8+4);val+=(den?g32(off+k*8)/den:0)/Math.pow(60,k)}r[tag]=val}}
+    if(r[2]==null||r[4]==null)return res(null);return res({lat:r[1]==='S'?-r[2]:r[2],lng:r[3]==='W'?-r[4]:r[4]})}
+   if((m&0xFF00)!==0xFF00)break;o+=2+v.getUint16(o+2)}
+  res(null)}catch(e){res(null)}}).catch(()=>res(null))})}
+
+// ---------- 任務 ----------
+function tasksOf(k){const st=D[k],out=[];
+ st.p.forEach((r,i)=>out.push({id:k+'_p'+i,kind:'photo',n:i+1,title:r[0],ex:r[1]}));
+ st.v.forEach((r,i)=>out.push({id:k+'_v'+i,kind:'video',n:i+1,title:r[0],ex:r[1]}));
+ if(st.talk)out.push({id:k+'_talk',kind:'talk',n:1,title:st.talk[0],ex:'\n'+st.talk[1]});return out}
+const doneCount=k=>tasksOf(k).filter(t=>state.items[t.id]).length;
+const isFull=k=>doneCount(k)===tasksOf(k).length;
+const allDone=()=>REQUIRED.every(isFull);
+const sub=kind=>kind==='photo'?'照片':kind==='video'?'影片':'心得';
+function extOf(m,f){m=m||'';if(/jpe?g/.test(m))return'jpg';if(m.includes('png'))return'png';if(m.includes('heic'))return'heic';if(m.includes('webp'))return'webp';if(m.includes('quicktime'))return'mov';if(m.includes('mp4'))return m.indexOf('audio')===0?'m4a':'mp4';if(m.includes('webm'))return'webm';if(m.includes('3gpp'))return'3gp';if(m.includes('mpeg'))return'mp3';if(m.includes('aac'))return'aac';if(m.includes('wav'))return'wav';return f}
+function fileName(t,mime,ts){const d=new Date(ts),u=ls('nc_unit')||'未填單位',nm=ls('nc_name')||'未填姓名';
+ const label=t.kind==='photo'?'照片'+pad(t.n):t.kind==='video'?'影片'+pad(t.n):'心得';
+ return(u+'_'+nm+'_'+D[t.id.split('_')[0]].short+'_'+label+'_'+pad(d.getHours())+pad(d.getMinutes())+'.'+extOf(mime,t.kind==='photo'?'jpg':t.kind==='video'?'mp4':'m4a')).replace(/[\\/:*?"<>|\s]/g,'')}
+function mediaDuration(blob,kind){return new Promise(res=>{if(kind==='photo')return res(null);
+ try{const el=document.createElement(kind==='video'?'video':'audio');el.preload='metadata';const u=URL.createObjectURL(blob);let fin=false;
+  const done=v=>{if(fin)return;fin=true;URL.revokeObjectURL(u);res(v)};el.onloadedmetadata=()=>done(isFinite(el.duration)?el.duration:null);el.onerror=()=>done(null);setTimeout(()=>done(null),5000);el.src=u}catch(e){res(null)}})}
+
+function saveItem(t,blob,dur){const ts=Date.now();
+ return Promise.all([getPos(false),exifGPS(blob)]).then(([p,ex])=>{
+  if((!p||p.err)&&ex)p={lat:ex.lat,lng:ex.lng,acc:null,src:'照片內建定位'};
+  const ok=p&&!p.err,st=t.id.split('_')[0];
+  const o={id:t.id,st,kind:t.kind,title:t.title,blob,mime:blob.type||'',ts,dur,lat:ok?p.lat:null,lng:ok?p.lng:null,acc:ok?p.acc:null,src:ok?(p.src||'手機定位'):null,up:UPLOAD_URL?'wait':null};
+  o.file=fileName(t,o.mime,ts);if(o.lat!=null)o.km=dist(o.lat,o.lng,D[st].lat,D[st].lng);
+  const wasFull=isFull(st),wasAll=allDone();state.items[o.id]=o;
+  return dbPut(o).then(stored=>{if(!stored&&!memOnly){memOnly=true;storeNote()}
+   render();
+   if(UPLOAD_URL&&$('autoUp').checked)upload(o);
+   if(!wasAll&&allDone()){setTimeout(()=>showFinale(true),300)}
+   else if(!wasFull&&isFull(st)&&!D[st].optional)celebrate(st);
+   else toast('已存好：'+o.file)})})}
+
+function pick(t,mode){const fi=$('fileIn');fi.value='';fi.removeAttribute('capture');
+ fi.accept=t.kind==='photo'?'image/*':t.kind==='video'?'video/*':'audio/*';
+ if(mode==='camera')fi.setAttribute('capture',t.kind==='talk'?'user':'environment');
+ pending=t;getPos(false);fi.click()}
+$('fileIn').addEventListener('change',function(){const f=this.files&&this.files[0];if(!f||!pending)return;const t=pending;pending=null;mediaDuration(f,t.kind).then(d=>saveItem(t,f,d))});
+
+function startRec(t){
+ if(!navigator.mediaDevices||!window.MediaRecorder){toast('這裡不能直接錄音，請用手機錄音 App 錄好再選檔');pick(t,'file');return}
+ navigator.mediaDevices.getUserMedia({audio:true}).then(stream=>{
+  const mime=['audio/mp4','audio/webm;codecs=opus','audio/webm'].find(m=>{try{return MediaRecorder.isTypeSupported(m)}catch(e){return false}});
+  const mr=mime?new MediaRecorder(stream,{mimeType:mime}):new MediaRecorder(stream);const chunks=[];
+  mr.ondataavailable=e=>{if(e.data&&e.data.size)chunks.push(e.data)};
+  rec={t,mr,stream,start:Date.now(),tick:null};
+  mr.onstop=()=>{stream.getTracks().forEach(x=>x.stop());const r=rec;clearInterval(r.tick);rec=null;
+   const blob=new Blob(chunks,{type:mr.mimeType||mime||'audio/webm'}),secs=(Date.now()-r.start)/1000;
+   if(secs<3){render();toast('錄音太短，沒有存檔');return}saveItem(r.t,blob,secs)};
+  mr.start(1000);
+  rec.tick=setInterval(()=>{const s=(Date.now()-rec.start)/1000,e=$('recTime'),g=$('recSeg');if(e)e.textContent=pad(Math.floor(s/60))+':'+pad(Math.floor(s%60))+' / 03:00';if(g)g.textContent='現在說第 '+Math.min(3,Math.floor(s/60)+1)+' 段';if(s>=180)rec.mr.stop()},250);
+  render()}).catch(()=>{toast('這個頁面不能直接用麥克風，請在下一個畫面選「錄音」，或用手機錄音 App 錄好再選檔');pick(t,'camera')})}
+
+// ---------- 存到手機 ----------
+const getDl=()=>{if(downloads)return Promise.resolve(downloads);try{if(window.claude&&window.claude.use)return window.claude.use('downloads').then(d=>{downloads=d;return d}).catch(()=>null)}catch(e){}return Promise.resolve(null)};
+function anchorSave(blob,name){try{const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();setTimeout(()=>{URL.revokeObjectURL(a.href);a.remove()},4000);return true}catch(e){return false}}
+function saveFiles(list,zipName){
+ const files=list.map(o=>new File([o.blob],o.file,{type:o.mime||'application/octet-stream'}));
+ try{if(navigator.canShare&&navigator.canShare({files})){return navigator.share({files,title:'北海岸素材'}).then(()=>toast('請選「儲存影像」或「儲存到檔案」')).catch(e=>{if(e&&e.name==='AbortError')return;saveZipOrOne(list,zipName)})}}catch(e){}
+ return saveZipOrOne(list,zipName)}
+function saveBlob(blob,name){return getDl().then(dl=>{
+ if(dl)return dl.save({filename:name,data:blob}).then(()=>toast('已存：'+name)).catch(e=>{const c=e&&e.code;if(c==='declined')toast('已取消');else if(c==='host_unavailable')toast('這個 App 不能存檔，請改用手機瀏覽器開啟');else if(!anchorSave(blob,name))toast('這裡不允許存檔')});
+ if(anchorSave(blob,name))toast('已存：'+name);else toast('這裡不允許存檔')})}
+function saveZipOrOne(list,zipName){
+ if(list.length===1&&(!downloads||/\.(jpg|jpeg|png|webp|gif|mp4|webm|mov)$/i.test(list[0].file)))return saveBlob(list[0].blob,list[0].file);
+ return zipOf(list).then(b=>saveBlob(b,zipName))}
+const CRC=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return t})();
+const crc32=u=>{let c=0xFFFFFFFF;for(let i=0;i<u.length;i++)c=CRC[(c^u[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0};
+const u16=v=>[v&255,(v>>>8)&255],u32=v=>[v&255,(v>>>8)&255,(v>>>16)&255,(v>>>24)&255];
+async function buildZip(entries){const enc=new TextEncoder(),parts=[],central=[];let off=0;
+ for(const e of entries){const data=e.blob?new Uint8Array(await e.blob.arrayBuffer()):enc.encode(e.text),name=enc.encode(e.path),crc=crc32(data),d=new Date(e.ts||Date.now());
+  const tm=(d.getHours()<<11)|(d.getMinutes()<<5)|(d.getSeconds()>>1),dt=((d.getFullYear()-1980)<<9)|((d.getMonth()+1)<<5)|d.getDate();
+  const lh=new Uint8Array([].concat(u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(tm),u16(dt),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0)));
+  parts.push(lh,name,data);central.push(new Uint8Array([].concat(u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(tm),u16(dt),u32(crc),u32(data.length),u32(data.length),u16(name.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(off))),name);
+  off+=lh.length+name.length+data.length}
+ const cd=central.reduce((a,c)=>a+c.length,0);
+ return new Blob(parts.concat(central,[new Uint8Array([].concat(u32(0x06054b50),u16(0),u16(0),u16(entries.length),u16(entries.length),u32(cd),u32(off),u16(0)))]),{type:'application/zip'})}
+const csvCell=v=>{v=v==null?'':String(v);return/[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v};
+function zipOf(list){const root='12月6日北海岸資料/',rows=[['站點','類型','題目','檔名','拍攝時間','秒數','緯度','經度','離站點(km)','定位來源']];
+ const entries=list.map(o=>{rows.push([D[o.st].name,sub(o.kind),o.title,o.file,new Date(o.ts).toLocaleString('zh-TW'),o.dur?Math.round(o.dur):'',o.lat!=null?o.lat.toFixed(6):'',o.lng!=null?o.lng.toFixed(6):'',o.km!=null?o.km.toFixed(2):'',o.src||'']);return{path:root+D[o.st].folder+'/'+sub(o.kind)+'/'+o.file,blob:o.blob,ts:o.ts}});
+ entries.push({path:root+'拍攝與定位紀錄_'+(ls('nc_name')||'未填姓名')+'.csv',text:'﻿'+rows.map(r=>r.map(csvCell).join(',')).join('\n')});
+ toast('正在打包 '+list.length+' 個檔案…');return buildZip(entries)}
+const itemsOf=keys=>keys.flatMap(k=>tasksOf(k).map(t=>state.items[t.id]).filter(Boolean));
+const zipName=suffix=>('12月6日北海岸資料_'+(ls('nc_unit')||'')+'_'+(ls('nc_name')||'')+(suffix?'_'+suffix:'')+'.zip').replace(/[\\/:*?"<>|\s]/g,'');
+$('expStation').addEventListener('click',()=>{const l=itemsOf([state.s]);if(!l.length)return toast('這一站還沒有檔案');saveFiles(l,zipName(D[state.s].short))});
+$('expAll').addEventListener('click',()=>{const l=itemsOf(ORDER);if(!l.length)return toast('還沒有檔案');zipOf(l).then(b=>saveBlob(b,zipName('')))});
+
+// ---------- 上傳到老師的 Google 雲端 ----------
+async function upload(o){
+ if(!UPLOAD_URL||!o)return;o.up='busy';render();
+ try{
+  const meta={action:'start',station:D[o.st].folder,sub:sub(o.kind),name:o.file,mime:o.mime||'application/octet-stream',size:o.blob.size,origin:location.origin,
+   note:[o.title,new Date(o.ts).toLocaleString('zh-TW'),o.lat!=null?o.lat.toFixed(5)+','+o.lng.toFixed(5):''].join(' | ')};
+  const r=await fetch(UPLOAD_URL,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(meta)}).then(x=>x.json());
+  if(!r.ok||!r.url)throw new Error(r.error||'start');
+  const put=await fetch(r.url,{method:'PUT',headers:{'Content-Type':meta.mime},body:o.blob});
+  if(!put.ok)throw new Error('put '+put.status);
+  o.up='ok'}catch(e){o.up='fail'}
+ await dbPut(o);render()}
+$('upAll').addEventListener('click',async()=>{const l=itemsOf(ORDER).filter(o=>o.up!=='ok');if(!l.length)return toast('全部都上傳好了');toast('開始上傳 '+l.length+' 個檔案，請不要關閉頁面');for(const o of l)await upload(o);toast('上傳結束')});
+
+// ---------- 畫面 ----------
+const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
+const btn=(label,cls,fn)=>{const b=el('button','btn sm '+cls,label);b.type='button';b.addEventListener('click',fn);return b};
+function urlFor(o){const c=state.urls[o.id];if(!c||c.ts!==o.ts){if(c)URL.revokeObjectURL(c.u);state.urls[o.id]={u:URL.createObjectURL(o.blob),ts:o.ts}}return state.urls[o.id].u}
+function svgEl(markup){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 390 240');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.setAttribute('aria-hidden','true');s.innerHTML=markup;return s}
+function renderHero(){const st=D[state.s],h=$('hero');h.innerHTML='';h.appendChild(svgEl(SCENES[state.s]));
+ const p=el('div','panel'),r=el('div','row'),l=el('div','grow');l.appendChild(el('div','small','第 '+st.no+' 站 · '+st.time));l.appendChild(el('div','title',st.name));r.appendChild(l);
+ const need=tasksOf(state.s).length,dn=doneCount(state.s),c=el('div');c.style.textAlign='right';const big=el('div','title',dn+' / '+need);big.style.fontSize='22px';c.appendChild(big);c.appendChild(el('div','small',st.optional?'自由加分':'本站完成'));r.appendChild(c);p.appendChild(r);
+ const bar=el('div','bar'),f=el('div');f.style.width=Math.round(dn/need*100)+'%';if(dn===need)f.style.background='#5FC3A8';bar.appendChild(f);p.appendChild(bar);
+ const pills=el('div','pills');ORDER.forEach(k=>{const b=el('button','pill'+(k===state.s?' on':''),D[k].no+' '+D[k].short+(isFull(k)?' ✓':''));b.type='button';b.addEventListener('click',()=>{if(rec)return toast('錄音中，請先停止');state.s=k;render();window.scrollTo(0,0)});pills.appendChild(b)});p.appendChild(pills);h.appendChild(p)}
+function upChip(o){if(!UPLOAD_URL||!o.up)return null;const m={ok:['ok','已上傳雲端'],wait:['wait','尚未上傳'],busy:['wait','上傳中…'],fail:['bad','上傳失敗，可再試']}[o.up];return m?el('span','chip '+m[0],m[1]):null}
+function renderTasks(){const box=$('tasks');box.innerHTML='';const list=tasksOf(state.s);
+ [['photo','拍攝 '+list.filter(t=>t.kind==='photo').length+' 張照片','可以直接開相機拍，也可以從相簿選已經拍好的。'],
+  ['video','錄製 '+list.filter(t=>t.kind==='video').length+' 段影片','長一點短一點都沒關係，建議 15～30 秒，之後比較好剪。'],
+  ['talk','3 分鐘心得','直接按「開始錄音」，3 分鐘會自動停；照著三個問題說就不怕沒話講。']].forEach(g=>{
+  const items=list.filter(t=>t.kind===g[0]);if(!items.length)return;
+  const card=el('div','card'),hd=el('div','row');hd.appendChild(el('div','h2 grow',g[1]));const dn=items.filter(t=>state.items[t.id]).length,cnt=el('div',null,dn+' / '+items.length);cnt.style.cssText='font-size:12px;font-weight:700;color:'+(dn===items.length?'#17697A':'#C23E18');hd.appendChild(cnt);card.appendChild(hd);card.appendChild(el('div','muted',g[2]));
+  items.forEach(t=>{const o=state.items[t.id],row=el('div','item'+(o?' done':'')),bx=el('div','box');if(o)bx.innerHTML=CHECK;bx.setAttribute('aria-hidden','true');row.appendChild(bx);
+   const mid=el('div','grow'),tt=el('div','it-title',(t.kind==='talk'?'':t.n+'. ')+t.title);if(t.kind==='video')tt.appendChild(el('span','hint',' '+VHINT));mid.appendChild(tt);
+   const ex=el('div','ex');ex.appendChild(el('b',null,'範例：'));ex.appendChild(document.createTextNode(t.ex));mid.appendChild(ex);
+   if(o){mid.appendChild(el('div','meta','已存：'+o.file+(o.dur?'（'+Math.round(o.dur)+' 秒）':'')+(o.lat!=null?'・'+(o.src||'定位')+(o.km!=null?'，離站點 '+(o.km<1?Math.round(o.km*1000)+' m':o.km.toFixed(1)+' km'):''):'・未取得定位')));const ch=upChip(o);if(ch)mid.appendChild(ch)}
+   const act=el('div','actions');
+   if(rec&&rec.t.id===t.id){const r=el('div','rec'),tm=el('div','timer','00:00 / 03:00');tm.id='recTime';r.appendChild(tm);const sg=el('div',null,'現在說第 1 段');sg.id='recSeg';sg.style.cssText='font-size:12px;font-weight:700;color:#A8340F';r.appendChild(sg);r.appendChild(btn('停止並儲存','pri',()=>rec&&rec.mr.stop()));act.appendChild(r)}
+   else if(t.kind==='photo'){act.appendChild(btn(o?'重拍':'開相機拍','teal',()=>pick(t,'camera')));act.appendChild(btn('從相簿選','ghost',()=>pick(t,'file')))}
+   else if(t.kind==='video'){act.appendChild(btn(o?'重錄':'開相機錄影','pur',()=>pick(t,'camera')));act.appendChild(btn('從相簿選','ghost',()=>pick(t,'file')))}
+   else{act.appendChild(btn(o?'重錄':'開始錄音','pri',()=>{if(rec)return toast('已經在錄音了');startRec(t)}));act.appendChild(btn('選錄音檔','ghost',()=>pick(t,'file')))}
+   if(o&&!(rec&&rec.t.id===t.id)){act.appendChild(btn('存到手機','ghost',()=>saveFiles([o],o.file.replace(/\.[^.]+$/,'')+'.zip')));if(UPLOAD_URL&&o.up!=='ok')act.appendChild(btn('上傳','ghost',()=>upload(o)));act.appendChild(btn('刪除','ghost',()=>{delete state.items[t.id];dbDel(t.id).then(render)}))}
+   mid.appendChild(act);row.appendChild(mid);
+   if(o){const u=urlFor(o);let th=null;if(o.kind==='photo'){th=el('img','thumb');th.src=u;th.alt=t.title}else if(o.kind==='video'){th=el('video','thumb');th.src=u;th.muted=true;th.playsInline=true;th.controls=true}else{const a=el('audio');a.src=u;a.controls=true;a.style.width='100%';mid.appendChild(a)}if(th)row.appendChild(th)}
+   card.appendChild(row)});box.appendChild(card)})}
+function renderMisc(){const st=D[state.s];$('optNote').classList.toggle('hidden',!st.optional);
+ $('folderNote').textContent='這一站的檔案會整理在：12月6日北海岸資料 / '+st.folder+' / 照片・影片'+(st.talk?'・心得':'');
+ let tot=0,dn=0;REQUIRED.forEach(k=>{tot+=tasksOf(k).length;dn+=doneCount(k)});const all=dn===tot;
+ $('giftTitle').textContent=all?'四站全部完成！按「完成頁」給老師看':'四站全部打勾 → 淡水領蛋黃喜餅';$('giftSub').textContent='必做 '+dn+' / '+tot+' 項';$('showFinale').classList.toggle('hidden',!all);
+ const u=ls('nc_unit'),n=ls('nc_name'),has=!!(u&&n);$('setup').classList.toggle('hidden',has&&!state.editWho);$('who').classList.toggle('hidden',!has||state.editWho);$('whoText').textContent=has?u+'・'+n:'';
+ $('cloudCard').classList.toggle('hidden',!UPLOAD_URL);
+ if(UPLOAD_URL){const l=itemsOf(ORDER),okN=l.filter(o=>o.up==='ok').length;$('cloudText').textContent='檔案會上傳到老師 Google 雲端硬碟的「12月6日北海岸資料」。已上傳 '+okN+' / '+l.length+' 個。影片檔較大，建議有 Wi-Fi 時再按下面的按鈕一次上傳。'}}
+function storeNote(){$('storeNote').textContent=memOnly?'注意：這個環境不能把檔案留在瀏覽器裡，重新整理就會不見，請每完成一站就存到手機。':'檔案先暫存在這個網頁裡；清除瀏覽資料或換手機就會不見，記得「存到手機」。'}
+function render(){renderHero();renderTasks();renderMisc()}
+
+// ---------- 每站慶祝 ----------
+function celebrate(k){const st=D[k],i=REQUIRED.indexOf(k),nk=REQUIRED[i+1];
+ $('celeTitle').textContent='恭喜已經完成第 '+st.no+' 站「'+st.name+'」';
+ $('celeSub').textContent='檔案已整理到「'+st.folder+'」。記得存到手機，下一站繼續加油！';
+ $('celeGo').textContent=nk?'前往第 '+D[nk].no+' 站：'+D[nk].name:'好！';
+ $('celeGo').onclick=()=>{$('overlay').classList.remove('show');if(nk){state.s=nk;render();window.scrollTo(0,0)}};
+ $('overlay').classList.add('show');chime(false)}
+$('celeClose').addEventListener('click',()=>$('overlay').classList.remove('show'));
+
+// ---------- 音效 ----------
+let actx=null;
+function chime(big){try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();if(actx.state==='suspended')actx.resume();const t0=actx.currentTime;
+ const notes=big?[523,659,784,1047,784,1047,1319]:[659,784,1047];
+ notes.forEach((f,i)=>{const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;const s=t0+i*(big?.13:.11);g.gain.setValueAtTime(0,s);g.gain.linearRampToValueAtTime(.25,s+.02);g.gain.exponentialRampToValueAtTime(.001,s+.45);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+.5)});
+ if(big){for(let i=0;i<6;i++){const s=t0+1+i*.18,o=actx.createOscillator(),g=actx.createGain();o.type='square';o.frequency.setValueAtTime(900+Math.random()*600,s);o.frequency.exponentialRampToValueAtTime(120,s+.12);g.gain.setValueAtTime(.08,s);g.gain.exponentialRampToValueAtTime(.001,s+.14);o.connect(g).connect(actx.destination);o.start(s);o.stop(s+.15)}}
+}catch(e){}}
+
+// ---------- 全部完成：彩球、氣球、音效 ----------
+let confettiRun=null;
+function showFinale(withSound){const u=ls('nc_unit')||'',n=ls('nc_name')||'';
+ $('finWho').textContent=(u?u+'・':'')+(n||'闖關者');
+ const l=itemsOf(REQUIRED);$('finStat').textContent='照片 '+l.filter(o=>o.kind==='photo').length+' 張・影片 '+l.filter(o=>o.kind==='video').length+' 段・心得 '+l.filter(o=>o.kind==='talk').length+' 段｜'+new Date().toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'});
+ const bl=$('balloons');bl.innerHTML='';const cols=['#E8774F','#F6D58E','#9FD1C2','#C7B6E2','#F2B8A2','#A9D3E0','#C23E18'];
+ for(let i=0;i<12;i++){const d=el('div','balloon');d.style.left=(i*8.3+Math.random()*4)+'%';d.style.animationDuration=(7+Math.random()*5)+'s';d.style.animationDelay=(-Math.random()*8)+'s';
+  d.innerHTML='<svg width="54" height="120" viewBox="0 0 54 120"><ellipse cx="27" cy="30" rx="24" ry="29" fill="'+cols[i%cols.length]+'"/><ellipse cx="18" cy="20" rx="6" ry="9" fill="#fff" opacity=".35"/><path d="M23 58 L31 58 L27 64 Z" fill="'+cols[i%cols.length]+'"/><path d="M27 64 C20 80 34 92 27 118" stroke="#fff" stroke-width="1.5" fill="none" opacity=".7"/></svg>';bl.appendChild(d)}
+ $('finale').classList.add('show');startConfetti();if(withSound)chime(true)}
+function startConfetti(){const c=$('confetti'),x=c.getContext('2d');if(confettiRun)cancelAnimationFrame(confettiRun);
+ const fit=()=>{c.width=innerWidth*devicePixelRatio;c.height=innerHeight*devicePixelRatio};fit();
+ const cols=['#E8774F','#F6D58E','#9FD1C2','#C7B6E2','#F2B8A2','#FFFFFF','#5FC3A8'];
+ const P=Array.from({length:160},()=>({x:Math.random()*c.width,y:-Math.random()*c.height,r:(4+Math.random()*6)*devicePixelRatio,c:cols[Math.floor(Math.random()*cols.length)],vy:(1.5+Math.random()*3)*devicePixelRatio,vx:(Math.random()-.5)*2*devicePixelRatio,a:Math.random()*6,round:Math.random()<.4}));
+ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+ const step=()=>{x.clearRect(0,0,c.width,c.height);P.forEach(p=>{if(!reduce){p.y+=p.vy;p.x+=p.vx+Math.sin(p.a)*.6;p.a+=.05;if(p.y>c.height+20){p.y=-20;p.x=Math.random()*c.width}}
+  x.save();x.translate(p.x,p.y);x.rotate(p.a);x.fillStyle=p.c;if(p.round){x.beginPath();x.arc(0,0,p.r*.6,0,7);x.fill()}else x.fillRect(-p.r/2,-p.r/4,p.r,p.r/2);x.restore()});
+  if($('finale').classList.contains('show'))confettiRun=requestAnimationFrame(step)};step()}
+$('finSound').addEventListener('click',()=>chime(true));
+$('finClose').addEventListener('click',()=>$('finale').classList.remove('show'));
+$('showFinale').addEventListener('click',()=>showFinale(true));
+
+// ---------- 操作說明影片 ----------
+const SLIDE_MS=6500;let vi=0,vT=null,vStart=0,vPaused=false,vElapsed=0,voice=false;
+const segs=$('segs');SLIDES.forEach(()=>{const s=el('div','seg');s.appendChild(el('i'));segs.appendChild(s)});
+function speak(t){try{if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=1;speechSynthesis.speak(u)}catch(e){}}
+function showSlide(i){vi=Math.max(0,Math.min(SLIDES.length-1,i));const s=SLIDES[vi],st=$('stage');st.innerHTML='';st.className='stage';void st.offsetWidth;st.className='stage kb';const pic=el('div','pic');pic.appendChild(svgEl(SCENES[s.sc]));st.appendChild(pic);
+ const cap=el('div','cap');cap.appendChild(el('div','k',s.k));cap.appendChild(el('div','t',s.t));cap.appendChild(el('div','d',s.d));st.appendChild(cap);
+ const L=el('button','tapL');L.type='button';L.setAttribute('aria-label','上一段');L.addEventListener('click',()=>showSlide(vi-1));const R=el('button','tapR');R.type='button';R.setAttribute('aria-label','下一段');R.addEventListener('click',()=>next());st.appendChild(L);st.appendChild(R);
+ [...segs.children].forEach((g,j)=>{g.firstChild.style.width=j<vi?'100%':'0'});
+ $('vSkip').textContent=vi===SLIDES.length-1?'開始闖關':'跳過說明';
+ vElapsed=0;vStart=performance.now();speak(s.t+'。'+s.d.replace(/\n/g,''));tick()}
+function next(){if(vi>=SLIDES.length-1){vPaused=true;$('vPlay').textContent='重播';[...segs.children].forEach(g=>g.firstChild.style.width='100%');return}showSlide(vi+1)}
+function tick(){cancelAnimationFrame(vT);const loop=()=>{if(!$('intro').classList.contains('show'))return;if(!vPaused){const e=vElapsed+(performance.now()-vStart);segs.children[vi].firstChild.style.width=Math.min(100,e/SLIDE_MS*100)+'%';if(e>=SLIDE_MS){next();if(vPaused)return}}vT=requestAnimationFrame(loop)};vT=requestAnimationFrame(loop)}
+function openIntro(){$('intro').classList.add('show');vPaused=false;$('vPlay').textContent='暫停';showSlide(0)}
+function closeIntro(){$('intro').classList.remove('show');try{speechSynthesis.cancel()}catch(e){}ls('nc_seenIntro','1')}
+$('vPlay').addEventListener('click',()=>{if($('vPlay').textContent==='重播'){vPaused=false;$('vPlay').textContent='暫停';return showSlide(0)}
+ if(vPaused){vPaused=false;vStart=performance.now();$('vPlay').textContent='暫停'}else{vPaused=true;vElapsed+=performance.now()-vStart;$('vPlay').textContent='播放';try{speechSynthesis.cancel()}catch(e){}}});
+$('vPrev').addEventListener('click',()=>showSlide(vi-1));
+$('vVoice').addEventListener('click',()=>{voice=!voice;$('vVoice').textContent='旁白：'+(voice?'開':'關');if(voice){const s=SLIDES[vi];speak(s.t+'。'+s.d.replace(/\n/g,''))}else{try{speechSynthesis.cancel()}catch(e){}}});
+$('vSkip').addEventListener('click',closeIntro);
+$('openIntro').addEventListener('click',openIntro);
+
+// ---------- 其他 ----------
+$('unit').value=ls('nc_unit')||'';$('name').value=ls('nc_name')||'';
+$('saveName').addEventListener('click',()=>{const a=$('unit').value.trim(),b=$('name').value.trim();if(!a||!b)return toast('請填單位和姓名');ls('nc_unit',a);ls('nc_name',b);state.editWho=false;render();toast('之後的檔名會用「'+a+'_'+b+'」開頭')});
+$('editWho').addEventListener('click',()=>{state.editWho=true;render()});
+$('locate').addEventListener('click',locate);
+$('autoUp').checked=ls('nc_autoUp')!=='0';$('autoUp').addEventListener('change',()=>ls('nc_autoUp',$('autoUp').checked?'1':'0'));
+let resetArm=0;$('reset').addEventListener('click',()=>{const b=$('reset');if(Date.now()-resetArm>4000){resetArm=Date.now();b.textContent='再按一次確認清除（無法復原）';setTimeout(()=>{b.textContent='清除這支手機上的所有資料'},4000);return}
+ resetArm=0;b.textContent='清除這支手機上的所有資料';state.items={};dbClear().then(()=>{render();toast('已清除')})});
+
+openDB().then(db=>{idb=db;if(!db)memOnly=true;storeNote();return dbAll()}).then(all=>{all.forEach(o=>{if(o.up==='busy')o.up='fail';state.items[o.id]=o});render()});
+render();storeNote();getDl();
+if(ls('nc_seenIntro')!=='1')openIntro();
+}
+</script>
+</body>
+</html>
