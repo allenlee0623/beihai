@@ -12,7 +12,10 @@ body{margin:0;background:var(--ground);color:var(--ink);font-family:-apple-syste
 button,input,select{font:inherit}
 .wrap{max-width:520px;margin:0 auto;padding-bottom:40px}
 .hero{position:relative;height:240px;overflow:hidden}
-.hero>svg{position:absolute;inset:0;width:100%;height:100%}
+.hero>svg,.hero>.bgimg{position:absolute;inset:0;width:100%;height:100%}
+.bgimg{object-fit:cover;display:block}
+.hero{height:280px}
+.credit{position:absolute;right:8px;top:8px;font-size:10px;color:#fff;background:rgba(0,0,0,.45);padding:2px 6px;border-radius:6px;max-width:70%}
 .panel{position:absolute;left:10px;right:10px;bottom:10px;background:rgba(16,40,58,.92);color:#fff;border-radius:16px;padding:12px 14px;display:flex;flex-direction:column;gap:8px}
 .row{display:flex;align-items:center;gap:10px}
 .grow{flex:1}
@@ -72,7 +75,8 @@ input[type=text]{min-height:44px;border-radius:10px;border:1px solid #C9D6DA;pad
 .seg>i{display:block;height:100%;width:0;background:#fff}
 .stage{position:relative;flex:1;overflow:hidden;margin:10px 12px 0;display:flex;flex-direction:column;justify-content:center;gap:14px}
 .pic{position:relative;width:100%;aspect-ratio:390/240;border-radius:18px;overflow:hidden;background:#10283A;flex-shrink:0}
-.pic>svg{position:absolute;inset:0;width:100%;height:100%}
+.pic>svg,.pic>.bgimg{position:absolute;inset:0;width:100%;height:100%}
+.stage.kb .pic>.bgimg{animation:kb 6.5s ease-out forwards}
 .stage.kb .pic>svg{animation:kb 6.5s ease-out forwards}
 @keyframes kb{0%{transform:scale(1)}100%{transform:scale(1.1)}}
 .cap{background:#16384D;border-radius:16px;padding:14px 16px;display:flex;flex-direction:column;gap:6px;animation:pop .4s ease-out}
@@ -213,7 +217,17 @@ input[type=text]{min-height:44px;border-radius:10px;border:1px solid #C9D6DA;pad
 {
 // ============ 老師設定 ============
 // 把 Google Apps Script 部署後的「網頁應用程式網址」貼在下面引號中間。留空 = 不上傳雲端。
-const UPLOAD_URL = 'https://script.google.com/macros/s/AKfycbxqgcTN4qshYg_Bp2DkCvFmYbzqz_LMUNJqsYOIIUgsiyqtsqlX6xdzh8Eij6TtpQWg0g/exec';
+const UPLOAD_URL = '';
+// 各站背景照片：把照片上傳到 GitHub 的 bg 資料夾，檔名照下面寫。找不到照片時會自動顯示插圖。
+const PHOTOS = {
+  ng: 'bg/nangang.jpg',   // 南港車站
+  kl: 'bg/keelung.jpg',   // 基隆港口
+  yl: 'bg/yehliu.jpg',    // 野柳
+  js: 'bg/jinshan.jpg',   // 金山
+  ts: 'bg/tamsui.jpg'     // 淡水
+};
+// 照片來源（用網路上的照片時要寫作者與授權；自己拍的可以留空）
+const CREDITS = { ng: '', kl: '', yl: '', js: '', ts: '' };
 // =================================
 
 const ORDER=['ng','kl','yl','js','ts'], REQUIRED=['ng','kl','yl','js'];
@@ -410,8 +424,14 @@ $('upAll').addEventListener('click',async()=>{const l=itemsOf(ORDER).filter(o=>o
 const el=(tag,cls,text)=>{const e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e};
 const btn=(label,cls,fn)=>{const b=el('button','btn sm '+cls,label);b.type='button';b.addEventListener('click',fn);return b};
 function urlFor(o){const c=state.urls[o.id];if(!c||c.ts!==o.ts){if(c)URL.revokeObjectURL(c.u);state.urls[o.id]={u:URL.createObjectURL(o.blob),ts:o.ts}}return state.urls[o.id].u}
+const photoOK={};
+function addPhoto(box,key){const src=PHOTOS[key];if(!src||photoOK[key]===false)return;
+ const im=document.createElement('img');im.className='bgimg';im.alt='';im.decoding='async';
+ im.onerror=()=>{photoOK[key]=false;im.remove();const c=box.querySelector('.credit');if(c)c.remove()};
+ im.onload=()=>{photoOK[key]=true};im.src=src;box.appendChild(im);
+ if(CREDITS[key]){const c=el('div','credit','照片：'+CREDITS[key]);box.appendChild(c)}}
 function svgEl(markup){const s=document.createElementNS('http://www.w3.org/2000/svg','svg');s.setAttribute('viewBox','0 0 390 240');s.setAttribute('preserveAspectRatio','xMidYMid slice');s.setAttribute('aria-hidden','true');s.innerHTML=markup;return s}
-function renderHero(){const st=D[state.s],h=$('hero');h.innerHTML='';h.appendChild(svgEl(SCENES[state.s]));
+function renderHero(){const st=D[state.s],h=$('hero');h.innerHTML='';h.appendChild(svgEl(SCENES[state.s]));addPhoto(h,state.s);
  const p=el('div','panel'),r=el('div','row'),l=el('div','grow');l.appendChild(el('div','small','第 '+st.no+' 站 · '+st.time));l.appendChild(el('div','title',st.name));r.appendChild(l);
  const need=tasksOf(state.s).length,dn=doneCount(state.s),c=el('div');c.style.textAlign='right';const big=el('div','title',dn+' / '+need);big.style.fontSize='22px';c.appendChild(big);c.appendChild(el('div','small',st.optional?'自由加分':'本站完成'));r.appendChild(c);p.appendChild(r);
  const bar=el('div','bar'),f=el('div');f.style.width=Math.round(dn/need*100)+'%';if(dn===need)f.style.background='#5FC3A8';bar.appendChild(f);p.appendChild(bar);
@@ -488,7 +508,7 @@ $('showFinale').addEventListener('click',()=>showFinale(true));
 const SLIDE_MS=6500;let vi=0,vT=null,vStart=0,vPaused=false,vElapsed=0,voice=false;
 const segs=$('segs');SLIDES.forEach(()=>{const s=el('div','seg');s.appendChild(el('i'));segs.appendChild(s)});
 function speak(t){try{if(!voice||!window.speechSynthesis)return;speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='zh-TW';u.rate=1;speechSynthesis.speak(u)}catch(e){}}
-function showSlide(i){vi=Math.max(0,Math.min(SLIDES.length-1,i));const s=SLIDES[vi],st=$('stage');st.innerHTML='';st.className='stage';void st.offsetWidth;st.className='stage kb';const pic=el('div','pic');pic.appendChild(svgEl(SCENES[s.sc]));st.appendChild(pic);
+function showSlide(i){vi=Math.max(0,Math.min(SLIDES.length-1,i));const s=SLIDES[vi],st=$('stage');st.innerHTML='';st.className='stage';void st.offsetWidth;st.className='stage kb';const pic=el('div','pic');pic.appendChild(svgEl(SCENES[s.sc]));addPhoto(pic,s.sc);st.appendChild(pic);
  const cap=el('div','cap');cap.appendChild(el('div','k',s.k));cap.appendChild(el('div','t',s.t));cap.appendChild(el('div','d',s.d));st.appendChild(cap);
  const L=el('button','tapL');L.type='button';L.setAttribute('aria-label','上一段');L.addEventListener('click',()=>showSlide(vi-1));const R=el('button','tapR');R.type='button';R.setAttribute('aria-label','下一段');R.addEventListener('click',()=>next());st.appendChild(L);st.appendChild(R);
  [...segs.children].forEach((g,j)=>{g.firstChild.style.width=j<vi?'100%':'0'});
